@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>貴州山水九日遊 - 黃果樹旅遊景區</title>
+    <!-- 核心修正：將 wght= 修正為 wght@，確保手機端能成功抓取思源宋體字型 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 100% 複製花江峽谷大橋經典變數設定 */
+        :root {
+            --primary: #1a2a3a;
+            --accent: #16a085;    
+            --gold: #d4af37;
+            --light-gold: #f4e4bc;
+            --bg-paper: #fdfcf0;   /* 復古紙張色背景 */
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-paper);
+            color: #333; line-height: 1.9;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container { width: 90%; max-width: 800px; margin: 0 auto; }
+
+        section { padding: 40px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        /* 頂部大標題樣式 */
+        header {
+            text-align: center;
+            padding: 50px 0 20px 0;
+            border-bottom: 2px solid #eaeaea;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        h1 {
+            font-family: 'Noto Serif TC';
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            padding: 0 20px;
+        }
+
+        .meta-info {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .tags { margin-top: 10px; }
+        .tag {
+            display: inline-block;
+            background: #eef2f5;
+            color: #5a6b7c;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 2px;
+        }
+
+        /* 導覽列 */
+        nav {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--accent);
+        }
+
+        h2 { 
+            font-family: 'Noto Serif TC';
+            font-size: 1.8rem; color: var(--accent); 
+            text-align: center; margin-bottom: 25px; font-weight: 900;
+        }
+
+        /* 詩詞/金句樣式 */
+        .poem-text {
+            font-family: 'Noto Serif TC';
+            font-size: 1.5rem; color: var(--primary);
+            border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+            padding: 20px 0; text-align: center; display: block;
+            margin-bottom: 30px; font-weight: 700;
+        }
+
+        /* 精緻金色區塊樣式 */
+        .highlight-box {
+            background: var(--light-gold);
+            padding: 25px; border-radius: 15px; 
+            border: 1px solid var(--gold); border-left: 5px solid var(--gold); 
+            text-align: justify; margin-bottom: 20px;
+        }
+
+        /* LINE 對話框樣式 */
+        .chat-box {
+            background-color: #f2f6f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #34495e;
+        }
+        .chat-title {
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+        .chat-line { margin-bottom: 10px; }
+        .author { font-weight: bold; color: #2980b9; }
+        .friend { font-weight: bold; color: #e67e22; }
+        .friend-b { font-weight: bold; color: #8e44ad; }
+        .friend-c { font-weight: bold; color: #d35400; }
+
+        /* 相簿網格系統 */
+        .gallery { 
+            display: grid;
+            grid-template-columns: 1fr; gap: 20px; margin-top: 20px; margin-bottom: 30px;
+        }
+        @media (min-width: 768px) {
+            .gallery { grid-template-columns: 1fr 1fr; }
+        }
+
+        .gallery-item { border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+        .gallery-item img { width: 100%; height: auto; display: block; }
+
+        .desc-text {
+            font-size: 1.1rem;
+            text-align: justify; margin-bottom: 20px; color: #333;
+        }
+
+        /* 影音卡片與播放按鈕樣式 */
+        .video-card {
+            background: white; border-radius: 15px; padding: 25px; 
+            box-shadow: var(--shadow); margin-bottom: 30px; text-align: center;
+        }
+        .play-button {
+            display: block; background: #c0392b; color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; font-weight: bold; margin-top: 15px; width: 85%; margin-left: auto; margin-right: auto;
+            cursor: pointer; font-size: 1.1rem; text-decoration: none; text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: background 0.2s;
+        }
+        .play-button:hover { background: #a62c21; }
+
+        ul.info-list { padding-left: 20px; margin: 10px 0; }
+        ul.info-list li { margin-bottom: 10px; text-align: justify; }
+
+        footer { background: #eee; color: #666; padding: 40px 20px; text-align: center; font-size: 0.9rem; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>【貴州山水九日遊】 走進課本記憶的白練：黃果樹大瀑布與水簾洞奇觀</h1>
+        <div class="meta-info">2026年6月20日 &nbsp;|&nbsp; 貴州省安順市鎮寧布依族苗族自治縣</div>
+        <div class="tags">
+            <span class="tag">#貴州旅遊</span>
+            <span class="tag">#黃果樹大瀑布</span>
+            <span class="tag">#水簾洞</span>
+            <span class="tag">#徐霞客</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index_huajiang.html" style="opacity: 0.6;">花江峽谷大橋</a></li>
+            <li><a href="#section-huangguoshu" class="active">黃果樹大瀑布</a></li>
+        </ul>
+    </nav>
+
+    <!-- 第一節：出發、觀景點與名瀑對比 -->
+    <section id="section-huangguoshu">
+        <div class="container">
+            <div class="poem-text">天河傾瀉 翻江倒海驚天地<br>碎玉噴珠 煙雨迷濛鎖深谷</div>
+
+            <h2>🌊 緣起：一場跨越一甲子的課本重逢</h2>
+            <p class="desc-text">離開震撼心魄的花江峽谷大橋後，我們滿懷期待地奔赴本次貴州山水行程的絕對重頭戲——黃果樹大瀑布。黃果樹大瀑布不僅是5A 級旅遊景區，更因景區內密集分布著 18 個風格各異的瀑布，形成了巨大的喀斯特瀑布群，而被金氏世界紀錄評為「世界上最大的瀑布群」。對於我們這代人而言，黃果樹瀑布是從小深深印刻在地理課本中的符號與記憶。如今年逾古稀，竟然能夠跨越一甲子的歲歲年年，用自己的雙眼雙腳親臨賞遊，看著萬馬奔騰的白練從天而降，聽著隆隆震耳的濤瀑聲，誠是莫大的萬幸之至！<br><br>黃果樹風景區規模極其宏大，核心景區內密集分布著風格各異的瀑布群，蔚為壯觀。我們的節奏不疾不徐，規劃今天先探訪主瀑布與陡坡塘瀑布，將天星橋的奇石秀水留待明日細細品味。</p>
+            
+            <p class="desc-text" style="color: #c0392b; font-weight: bold; border-left: 3px solid #c0392b; padding-left: 10px;">💡 健行路線備忘：以下是進入後瀑布入口後，沿著溪流邊觀景步道走至水簾洞，再由水簾洞返程的過程，全程約 2 個半小時。<br><br>走在依山而建的觀景步道上，隨著腳步前移，大瀑布在不同角度下呈現出多維度的雄偉姿態。空氣中餚漫著細密的水霧，迎面拂來，讓人倍感清爽。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="1.jpg" alt="現場照片 1"></div>
+                <div class="gallery-item"><img src="2.jpg" alt="現場照片 2"></div>
+                <div class="gallery-item"><img src="3.jpg" alt="現場照片 3"></div>
+                <div class="gallery-item"><img src="4.jpg" alt="現場照片 4"></div>
+                <div class="gallery-item"><img src="5.jpg" alt="現場照片 5"></div>
+                <div class="gallery-item"><img src="6.jpg" alt="現場照片 6"></div>
+            </div>
+
+            <p class="desc-text" style="color: #c0392b; font-weight: bold; border-left: 3px solid #c0392b; padding-left: 10px;">💡 視野亮點：在特定的觀景點上，大自然再次給了我們視覺上的震撼——在這裡，上層的激流與下層的白練、深潭及河谷水流交織成一幅完美的全景，水氣在陽光下縹緲，整座山谷彷彿都在隨著瀑布的節奏微微顫動。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="7.jpg" alt="現場照片 7"></div>
+                <div class="gallery-item"><img src="8.jpg" alt="現場照片 8"></div>
+                <div class="gallery-item"><img src="9.jpg" alt="現場照片 9"></div>
+                <div class="gallery-item"><img src="10.jpg" alt="現場照片 10"></div>
+            </div>
+
+            <p class="desc-text">當我將震撼的相片分享到 B 群組時，隨即引發了好友們的熱烈迴響。大家從黃果樹聊到了中國另一大名瀑。</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組即時分享</div>
+                <div class="chat-line"><span class="friend">友人甲：</span>「果真名不虛傳的中國第一大瀑布！這輩子絕對值得去一趟！」</div>
+                <div class="chat-line"><span class="author">我：</span>「沒錯！就像大陸人嚮往他們課本讀到的阿里山、日月潭一樣，有生之年，我們也該來看看這以前課本裡的黃果樹。」</div>
+                <div class="chat-line"><span class="friend-b">友人乙：</span>「這讓我想起另一個著名的壺口瀑布！聽說是以『氣勢與聲音』震懾人心。正如《黃河大合唱》寫的『風在吼，馬在叫，黃河在咆哮』，描述著現場隆隆巨響，地表都會顫動！」</div>
+                <div class="chat-line"><span class="author">我：</span>「形容得太貼切了！2019 年我有幸去過壺口，那種黃河奔騰的野性與力量，同樣是不可多得的震撼體驗！」</div>
+            </div>
+
+            <p class="desc-text">提到壺口瀑布，為了讓好友們更能直觀比對，我特意翻出了 2019 年探訪黃河壺口時的珍藏舊照。一黃一綠、一狂野一立體，兩大名瀑各擅勝場，堪稱中國山水之雙絕：</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="10-1.jpg" alt="壺口瀑布 1"></div>
+                <div class="gallery-item"><img src="10-2.jpg" alt="壺口瀑布 2"></div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>📊 大自然之絕美對比：黃果樹瀑布 vs 壺口瀑布</strong><br>
+                黃果樹瀑布與壺口瀑布是中國最強的兩大瀑布，風格截然相反：<br><br>
+                <strong>🍀 黃果樹瀑布（中國第一大）：</strong><br>
+                • <strong>風格：</strong> 靈秀與立體。<br>
+                • <strong>特色：</strong> 高 78 米、寬 101 米。藏在貴州綠色山谷中，水質清澈。最大特點是可以上下前後左右「全方位」觀賞，還能親身走進瀑布後方的水簾洞，體驗層次精緻的青山綠水。<br><br>
+                <strong>🔥 壺口瀑布（中國第二大）：</strong><br>
+                • <strong>風格：</strong> 磅礡與粗獷。<br>
+                • <strong>特色：</strong> 落差雖僅 20-30 米，但黃河巨流在此急速收窄，挾帶滾滾泥沙奔騰而下，呈現滿目金黃。現場「驚濤駭浪、震耳欲聾」，以排山倒海的力量感與咆哮氣勢震懾人心。<br><br>
+                <strong>💡 一句話總結：</strong> 黃果樹看的是青山綠水、穿溶洞的精緻層次；壺口看的是黃河咆哮、震撼大地的力量感。
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二節：黃果樹景區特寫與影片 -->
+    <section id="section-info-1">
+        <div class="container">
+            <h2>🗺️ 景點特寫：黃果樹風景名勝區</h2>
+            <div class="highlight-box">
+                黃果樹風景名勝區位於貴州省安順市鎮寧布依族苗族自治縣，主要有三個景點：黃果樹瀑布、陡坡塘瀑布、天星橋。景區內以黃果樹大瀑布為核心，密集分布著風格各異的 18 個瀑布，被金氏世界紀錄認證為「世界上最大的瀑布群」。<br><br>
+                其中的核心主瀑布高 <strong>77.8 公尺</strong>、寬 <strong>101 公尺</strong>。它是世界上唯一可以從<strong>上、下、前、後、左、右</strong>六個物理維度全方位觀賞與感受的巨型飛瀑。明代地理學家徐霞客曾讚嘆其：「蓋驚濤奔激，水蒸沫起，如滾雪湧潮，勢甚雄厲。」
+            </div>
+
+            <h2>🎬 動態視角：聽見黃果樹的咆哮</h2>
+            <div class="video-card">
+                <h3>黃果樹大瀑布隨筆紀實</h3>
+                <p class="desc-text">影片記錄了黃果樹大瀑布的萬千氣象。畫面自遠方綠谷層疊拉近，萬噸飛瀑自懸崖絕壁傾瀉而下，撞擊潭底捲起千堆雪，激起餚漫山谷的萬頃飛霧。滔滔水聲如萬馬奔騰，將喀斯特地貌的靈秀與宏偉展現得淋漓盡致。</p>
+                <a href="https://www.youtube.com/watch?v=oqTxxRpEOwU" target="_blank" class="play-button">📺 前往 YouTube 觀看《黃果樹瀑布》影片</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三節：水簾洞探秘 -->
+    <section id="section-cave">
+        <div class="container">
+            <div class="poem-text">急流頭上飛渡過<br>人在瀑中尋洞天</div>
+
+            <h2>🧗 探險：穿梭於飛瀑半腰的天然奇觀</h2>
+            <p class="desc-text">大自然的奇妙安排真是稀奇令人拍案叫絕！這應是世上罕有的景觀——在如此巨大的瀑布半腰處，竟然鬼斧神工般隱密著一條全長 <strong>134 公尺的天然溶洞——水簾洞</strong>。想要進入這個神秘的洞穴一探究竟，必須先向景區預約。我們這次有幸得以進入進行這趟驚奇體驗，在洞內必須穿上雨衣否則全身準會濕透。頂著四散狂飆的瀑布風、瀑布雨與洞內滴水，開啟了這場神奇之旅，真是不枉此旅、不虛此行！</p>
+            <p class="desc-text">經過一番排隊，我們順利進入到前往水簾洞的專屬棧道，沿著這條依山而建的步道即可一步步向水簾洞的入口逼近。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="11.jpg" alt="水簾洞 11"></div>
+                <div class="gallery-item"><img src="12.jpg" alt="水簾洞 12"></div>
+                <div class="gallery-item"><img src="13.jpg" alt="水簾洞 13"></div>
+                <div class="gallery-item"><img src="14.jpg" alt="水簾洞 14"></div>
+                <div class="gallery-item"><img src="15.jpg" alt="水簾洞 15"></div>
+            </div>
+
+            <p class="desc-text">在接近水簾洞口時，得先接受瀑布迎面吹來的「瀑布風」與漫天飛灑的「瀑布雨」洗禮！接著，我們步入洞內，一進入才發現裡面別有洞天，滴水成簾，果真是純天然的喀斯特溶洞奇觀。不過，美中不足的是，洞內人工打上的五彩燈光有些過於艷麗、紅紅綠綠的。洞內滴水嗒嗒作響，有時水勢還不小，沒穿雨衣準會淋得濕漉漉.加上洞內小路高低起伏且極其濕滑，我至今仍堅持拿著慣用的傻瓜類單眼相機，在這種現場光線微弱又惡劣的條件下，一邊要留心腳下安全、一邊還要護著鏡頭，拍照時還得費盡心思靜止調鏡頭，著實體驗了一把難忘的「體力活」！</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="16.jpg" alt="水簾洞 16"></div>
+                <div class="gallery-item"><img src="17.jpg" alt="水簾洞 17"></div>
+                <div class="gallery-item"><img src="18.jpg" alt="水簾洞 18"></div>
+                <div class="gallery-item"><img src="19.jpg" alt="水簾洞 19"></div>
+                <div class="gallery-item"><img src="20.jpg" alt="水簾洞 20"></div>
+            </div>
+
+            <p class="desc-text">在陰暗潮濕的洞內穿行一陣後，偶爾會經過開展的岩壁小平台，大家會趁機在此猛拍，並呼吸一口清涼飽含負離子的溼空氣：</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="21.jpg" alt="水簾洞 21"></div>
+                <div class="gallery-item"><img src="22.jpg" alt="水簾洞 22"></div>
+            </div>
+
+            <p class="desc-text">隨後再轉身沒入洞內，繼續前行：</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="23.jpg" alt="水簾洞 23"></div>
+                <div class="gallery-item"><img src="24.jpg" alt="水簾洞 24"></div>
+                <div class="gallery-item"><img src="25.jpg" alt="水簾洞 25"></div>
+                <div class="gallery-item"><img src="26.jpg" alt="水簾洞 26"></div>
+                <div class="gallery-item"><img src="27.jpg" alt="水簾洞 27"></div>
+                <div class="gallery-item"><img src="28.jpg" alt="水簾洞 28"></div>
+            </div>
+
+            <p class="desc-text">出了水簾洞後，視野豁然開朗。一邊擦拭著相機與衣物上的水珠，一邊當然還是猛拍！此處可以近距離拍到左側的飛瀑，其水量驚人，奔騰而下的轟鳴聲如萬馬奔騰，更如雷聲轟頂，震心動魄。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="29.jpg" alt="水簾洞 29"></div>
+                <div class="gallery-item"><img src="30.jpg" alt="水簾洞 30"></div>
+            </div>
+
+            <p class="desc-text">再稍往前走幾十步距離，即可由左側飽覽大瀑布的全貌，這條寬 101 公尺、高 78 公尺的巨大白練自天際轟然落下，捲起漫天煙霧，隨風吹擴並罩滿了整片山林，壯麗無匹！</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="31.jpg" alt="水簾洞 31"></div>
+ </div>
+
+            <p class="desc-text">隨後，沿著回程的路往回走，沿途看著驚濤奔激的巨量滾滾流水，順著河谷急湍往下游直奔而去，那份大山大水的澎湃餘韻，依然在心中久久不散。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="32.jpg" alt="水簾洞 32"></div>
+                <div class="gallery-item"><img src="33.jpg" alt="水簾洞 33"></div>
+            </div>
+
+            <p class="desc-text">旅行中的對話往往能碰撞出有趣的學問。群組裡的友人乙看了傳給的相片後，拋出了一個關於古典文學與字音字形極具考據性質的問題：</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組的字彙考證</div>
+                <div class="chat-line"><span class="friend-b">友人乙：</span>「老兄，到底是『水簾洞』還是『水濂洞』？」</div>
+                <div class="chat-line"><span class="author">我：</span>「這我也被搞混過！據查：教育部《重編國語辭典修訂本》的最標準寫法其實是<strong>「水簾洞」</strong>。<br><br>在古代『簾』與『濂』相通，都是形容水流如門簾般垂落。不過有趣的是，實際應用上，具體地名或風景區會有各自的偏好。水簾洞：最著名的為《西遊記》中孫悟空的故鄉「花果山水簾洞」。水濂洞：多用作真實風景區的名稱，例如花蓮太魯閣白楊步道的「水濂洞」、新竹獅山風景區的「水濂洞」，以及武夷山的「水濂洞」。」</div>
+            </div>
+
+            <p class="desc-text">沿著步道下山，回望整座主瀑布，視野開闊大千。事後 C 群組裡有位女士看到照片，也忍不住發出對這片大山大水的讚嘆與迴響：</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組隨筆對談</div>
+                <div class="chat-line"><span class="friend-c">某女士：</span>「果然是很厲害的大瀑布，課本真的沒騙人！但是那個山洞的燈光實在有點搞鬼，紅紅綠綠的。不過前面看過的萬山林也很美，類似桂林、龍珠灣，世界真美麗。」</div>
+                <div class="chat-line"><span class="author">我：</span>「是的！世界真美好美麗...」
+<br><br>
+其實啊！我的意思是：「『哈哈，沒錯！那燈光確實非常有中國一般溶洞特有的熱鬧風格。不過正如妳所說，大自然太奇妙了，從萬峰林到下龍灣、陸龍灣都是好景色，這世界的美麗美好，真值得我們多走走看看！』『但好像沒聽說過有龍珠灣耶！』」</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四節：水簾洞景點特寫與影片 -->
+    <section id="section-info-2">
+        <div class="container">
+            <h2>🗺️ 景點特寫：黃果樹瀑布水簾洞</h2>
+            <div class="highlight-box">
+                黃果樹瀑布水簾洞位於大瀑布四十公尺至四十七公尺的高度平台上，全長 <strong>134 公尺</strong>。它由 6 個洞窗、5 個洞廳、3 股洞泉和 6 個通道組成。是一處隱密在瀑布背後的天然喀斯特溶洞，也是黃果樹景區最核心、最驚豔的體驗地。它讓黃果樹大瀑布成為世界上唯一可以從前後左右、上下內外六個角度觀賞、聆聽與觸摸的瀑布。<br><br>
+                遊客穿行於洞中，不僅能從瀑布背後近距離觀賞飛瀑傾瀉的壯麗奇觀，更能伸手觸摸冰涼的激流。這裡更是 1986 年版經典電視劇《西遊記》中，齊天大聖美猴王「花果山水簾洞」的真實外景拍攝地，承載了無數人的歲月情懷與文化記憶。
+            </div>
+
+            <h2>🎬 動態視角：置身水簾洞的五感體驗</h2>
+            <div class="video-card">
+                <h3>水簾洞密道穿梭實錄</h3>
+                <p class="desc-text">實地體驗「急流頭上過」的極致視覺張力，貼身記錄穿越溶洞與各色雨衣人潮的奇幻過程，聆聽震耳欲聾的洞內濤瀑聲。</p>
+                <a href="https://www.youtube.com/watch?v=xBE_QKS8RjA" target="_blank" class="play-button">📺 前往 YouTube 觀看《水簾洞探秘》影片</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第五節：二遇徐霞客與人文特寫 -->
+    <section id="section-info-3">
+        <div class="container">
+            <div class="poem-text">二遇徐霞客<br>古今雙遊歌<br>浮生誠若夢<br>為歡能幾何</div>
+
+            <h2>🌿 時空共鳴：與大明奇人的第二次相遇</h2>
+            <p class="desc-text">隨著步道走出水簾洞後，我們準備轉往鄰近的「陡坡塘瀑布」。在漫步於轉角步道時，迎面赫然出現一座精緻古雅的「霞客亭」。這是我們繼昨日在萬峰林遊客中心前，首度驚艷於題有「天下山峰何其多，唯有此處峰成林」的徐霞客石雕後，在旅程中與位明代地理學家的第二次相遇。古今雙遊，時空在此產生了奇妙的共鳴，心有所感，拈來如上四句，以詩紀實。</p>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="34.jpg" alt="徐霞客 34"></div>
+                <div class="gallery-item"><img src="35.jpg" alt="徐霞客 35"></div>
+                <div class="gallery-item"><img src="36.jpg" alt="徐霞客 36"></div>
+            </div>
+
+            <h2>🗺️ 人文特寫：千古奇人 · 徐霞客</h2>
+            <div class="highlight-box">
+                徐霞客（1587年—1641年），名弘祖，字振之，號霞客，明代著名的地理學家、旅行家與文學家。他不屑仕途科舉，自 22 歲起在母親的支持下，開展了長達 30 多年的徒步大考察，用雙腳踏遍了大半個中國，晚年更深入險惡荒涼的西南蠻荒。<br><br>
+                他是全球首位大規模考察喀斯特石灰岩地貌並留下科學記錄的人。其身後留下的 60 餘萬字巨著《徐霞客遊記》，既是精準的地理學文獻，更是絕美的旅遊文學巔峰之作。現代為了紀念他，特別將《徐霞客遊記》的開篇之日（5 月 19 日）定為「中國旅遊日」。
+            </div>
+        </div>
+    </section>
+
+    <!-- 第六節：旅後隨筆與感性感言 -->
+    <section id="section-reflection">
+        <div class="container">
+            <h2>✍️ 旅後隨筆：跨越時空的壯麗交響</h2>
+            <div class="highlight-box" style="line-height: 2; font-family: 'Noto Serif TC', serif; font-size: 1.15rem; border-left: 5px solid var(--accent); background: #f4f9f7;">
+                <strong>✨ 圓夢地理課本的旅人感言：</strong><br>
+                一甲子前，黃果樹的名字，只是地理課本裡幾行滾燙的鉛字，深埋在少年的課堂記憶中。如今年逾古稀，在跨越了無數歲月風霜後，終於用自己的雙腳踏上了這片大山大水，跟隨了徐霞客的腳步，親眼見證了那抹掛在天地間的萬頃白練。<br><br>
+                從清澈靈秀、水簾穿梭的青山綠水，到記憶中黃河壺口那金黃咆暴、撼動大地的萬馬奔騰，大自然的粗獷與精緻交織成胸中澎湃的樂章。更萬幸的是，在林蔭轉角與徐霞客的二度相遇，彷彿一場跨越數百年的時空對話。浮生若夢，歲月不居，但在這段與老伴共度的既「濕」也「詩」意的旅程中，我們看遍了世界的美麗，也圓了少年的夢。這份雙腳踏實的感動，便是歲月給予旅人最豐厚、也最溫柔的報償。<br><br>
+                既「濕」也「詩」意的旅程：是說這是一趟「衣服雖然濕透、腳步雖然艱辛，但心中卻像詩一樣美麗、充滿感性與回憶」的珍貴旅行。
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>貴州山水九日旅遊記<br>黃果樹旅遊區特輯：萬馬奔騰與古今雙遊 &copy; 2026 Powered by GitHub Pages</p>
+    </footer>
+
+</body>
+</html>
